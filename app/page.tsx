@@ -3,9 +3,9 @@ import Link from "next/link";
 const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
 
 const woods = [
-  { name: "Premium Firewood", use: "Fireplaces & home heating", note: "Dry, seasoned and ready to burn", tone: "gold", image: "/facebook/houtekop-yard.jpg", alt: "Stacks of Houtekop firewood ready for collection" },
-  { name: "Braaiwood", use: "Braais, potjies & entertaining", note: "Reliable heat with real local character", tone: "ember", image: "/facebook/houtekop-stock.jpg", alt: "Houtekop Rooikrans firewood" },
-  { name: "Wood Bundles", use: "Quick top-ups & smaller fires", note: "Easy to collect and easy to store", tone: "pine", image: "/facebook/houtekop-wood.jpg", alt: "Dry seasoned wood from Houtekop" },
+  { name: "Premium Firewood", use: "Fireplaces & home heating", note: "Dry, seasoned and ready to burn", tone: "gold", image: "/products/premium-firewood.png", alt: "A large stack of dry seasoned split firewood" },
+  { name: "Braaiwood", use: "Braais, potjies & entertaining", note: "Reliable heat with real local character", tone: "ember", image: "/products/braaiwood.png", alt: "Dry braaiwood beside a glowing brick braai" },
+  { name: "Wood Bundles", use: "Quick top-ups & smaller fires", note: "Easy to collect and easy to store", tone: "pine", image: "/products/wood-bundle.png", alt: "A compact hand-tied bundle of dry firewood" },
 ];
 
 function Brand({ compact = false }: { compact?: boolean }) {
