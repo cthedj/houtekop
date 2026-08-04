@@ -3,9 +3,9 @@ import Link from "next/link";
 const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
 
 const woods = [
-  { name: "Premium Firewood", use: "Fireplaces & home heating", note: "Dry, seasoned and ready to burn", tone: "gold" },
-  { name: "Braaiwood", use: "Braais, potjies & entertaining", note: "Reliable heat with real local character", tone: "ember" },
-  { name: "Wood Bundles", use: "Quick top-ups & smaller fires", note: "Easy to collect and easy to store", tone: "pine" },
+  { name: "Premium Firewood", use: "Fireplaces & home heating", note: "Dry, seasoned and ready to burn", tone: "gold", image: "/facebook/houtekop-yard.jpg", alt: "Stacks of Houtekop firewood ready for collection" },
+  { name: "Braaiwood", use: "Braais, potjies & entertaining", note: "Reliable heat with real local character", tone: "ember", image: "/facebook/houtekop-stock.jpg", alt: "Houtekop Rooikrans firewood" },
+  { name: "Wood Bundles", use: "Quick top-ups & smaller fires", note: "Easy to collect and easy to store", tone: "pine", image: "/facebook/houtekop-wood.jpg", alt: "Dry seasoned wood from Houtekop" },
 ];
 
 function Brand({ compact = false }: { compact?: boolean }) {
@@ -63,7 +63,7 @@ export default function Home() {
       <section className="section products" id="wood">
         <div className="section-heading"><div><p className="eyebrow dark"><span /> What we stock</p><h2>Wood for every<br /><em>kind of fire.</em></h2></div><p>Whether it’s a winter fireplace, a Saturday braai or a slow Sunday potjie, we’ll help you choose the right wood for the moment.</p></div>
         <div className="product-grid">
-          {woods.map((wood, i) => <article className={`product-card ${wood.tone}`} key={wood.name}><div className="wood-visual"><span className="rings" /><b>0{i + 1}</b></div><div className="card-copy"><p>{wood.use}</p><h3>{wood.name}</h3><span>{wood.note}</span><Link href="/order">Add to order →</Link></div></article>)}
+          {woods.map((wood, i) => <article className={`product-card ${wood.tone}`} key={wood.name}><div className="wood-visual"><img src={asset(wood.image)} alt={wood.alt} /><span className="wood-shade" /><b>0{i + 1}</b></div><div className="card-copy"><p>{wood.use}</p><h3>{wood.name}</h3><span>{wood.note}</span><Link href="/order">Add to order →</Link></div></article>)}
         </div>
         <p className="price-note">Stock, wood types and pricing can change seasonally. Send an order request and we’ll confirm availability and the final price.</p>
       </section>
