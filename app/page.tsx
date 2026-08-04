@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
+
 const woods = [
   { name: "Premium Firewood", use: "Fireplaces & home heating", note: "Dry, seasoned and ready to burn", tone: "gold" },
   { name: "Braaiwood", use: "Braais, potjies & entertaining", note: "Reliable heat with real local character", tone: "ember" },
@@ -7,7 +9,7 @@ const woods = [
 ];
 
 function Brand({ compact = false }: { compact?: boolean }) {
-  return <span className={compact ? "logo-lockup compact" : "logo-lockup"}><img src="/houtekop-logo.jpg" alt="Houtekop Firewood" /><span>HOUTEKOP<small>FIREWOOD</small></span></span>;
+  return <span className={compact ? "logo-lockup compact" : "logo-lockup"}><img src={asset("/houtekop-logo.jpg")} alt="Houtekop Firewood" /><span>HOUTEKOP<small>FIREWOOD</small></span></span>;
 }
 
 export default function Home() {
@@ -40,8 +42,8 @@ export default function Home() {
         <div className="hero-art" aria-hidden="true">
           <div className="sun" /><div className="mountain mountain-back" /><div className="mountain mountain-front" />
           <div className="log log-1" /><div className="log log-2" /><div className="log log-3" /><div className="log log-4" />
-          <div className="hero-photo hero-photo-main"><img src="/facebook/houtekop-yard.jpg" alt="" /></div>
-          <div className="hero-photo hero-photo-small"><img src="/facebook/houtekop-stock.jpg" alt="" /></div>
+          <div className="hero-photo hero-photo-main"><img src={asset("/facebook/houtekop-yard.jpg")} alt="" /></div>
+          <div className="hero-photo hero-photo-small"><img src={asset("/facebook/houtekop-stock.jpg")} alt="" /></div>
           <span className="stamp">PROUDLY<br />SOUTH AFRICAN</span>
         </div>
       </section>
@@ -51,9 +53,9 @@ export default function Home() {
       <section className="facebook-gallery" aria-labelledby="fire-knowhow">
         <div className="gallery-heading"><p className="eyebrow dark"><span /> From Houtekop</p><h2 id="fire-knowhow">Know your <em>firewood.</em></h2><p>Real advice, real stock and the same quality you’ll find at our Tokai yard.</p></div>
         <div className="gallery-grid">
-          <figure className="gallery-feature"><img src="/facebook/houtekop-yard.jpg" alt="Houtekop stocked-up firewood announcement" /><figcaption><span>Always prepared</span><b>Stocked up and ready for your next fire.</b></figcaption></figure>
-          <figure><img src="/facebook/houtekop-stock.jpg" alt="Houtekop Rooikrans firewood guide" /><figcaption><span>Wood guide</span><b>Rooikrans: long burn, high heat.</b></figcaption></figure>
-          <figure><img src="/facebook/houtekop-wood.jpg" alt="Houtekop seasoned firewood guide" /><figcaption><span>Burn better</span><b>Why seasoned wood makes the difference.</b></figcaption></figure>
+          <figure className="gallery-feature"><img src={asset("/facebook/houtekop-yard.jpg")} alt="Houtekop stocked-up firewood announcement" /><figcaption><span>Always prepared</span><b>Stocked up and ready for your next fire.</b></figcaption></figure>
+          <figure><img src={asset("/facebook/houtekop-stock.jpg")} alt="Houtekop Rooikrans firewood guide" /><figcaption><span>Wood guide</span><b>Rooikrans: long burn, high heat.</b></figcaption></figure>
+          <figure><img src={asset("/facebook/houtekop-wood.jpg")} alt="Houtekop seasoned firewood guide" /><figcaption><span>Burn better</span><b>Why seasoned wood makes the difference.</b></figcaption></figure>
         </div>
         <a className="gallery-link" href="https://www.facebook.com/HouteKopFirewood/" target="_blank" rel="noreferrer">Follow Houtekop on Facebook <span>↗</span></a>
       </section>
@@ -67,7 +69,7 @@ export default function Home() {
       </section>
 
       <section className="story" id="story">
-        <div className="story-visual"><div className="big-ring"><img src="/houtekop-logo.jpg" alt="Houtekop Firewood logo" /></div><span>QUALITY WOOD.<br /><b>QUALITY SERVICE.</b></span></div>
+        <div className="story-visual"><div className="big-ring"><img src={asset("/houtekop-logo.jpg")} alt="Houtekop Firewood logo" /></div><span>QUALITY WOOD.<br /><b>QUALITY SERVICE.</b></span></div>
         <div className="story-copy"><p className="eyebrow light"><span /> The Houtekop way</p><h2>Built on quality.<br />Remembered for <em>service.</em></h2><p>Houtekop started with one clear goal: to supply the Western Cape with the best quality dry, seasoned firewood and braaiwood. Since 2013, we’ve grown into a trusted local name—one load, one fire and one happy customer at a time.</p><blockquote>“We don’t just sell firewood. We make sure you’re ready for the fire.”<cite>— The Houtekop team</cite></blockquote></div>
       </section>
 
